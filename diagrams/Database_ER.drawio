@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Database_ER">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" page="1" pageWidth="1050" pageHeight="560">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="customers" value="&lt;b&gt;customers&lt;/b&gt;&lt;hr&gt;PK  id : SERIAL&lt;br&gt;name : TEXT&lt;br&gt;email : TEXT (UQ)&lt;br&gt;phone : TEXT" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=17;strokeColor=#6a8194;fillColor=#e7f0f7;fontColor=#16243a;" vertex="1" parent="1">
+          <mxGeometry x="25" y="30" width="255" height="171" as="geometry" />
+        </mxCell>
+        <mxCell id="orders" value="&lt;b&gt;orders&lt;/b&gt;&lt;hr&gt;PK  id : SERIAL&lt;br&gt;FK  customer_id : INT&lt;br&gt;created_at : TIMESTAMP" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=17;strokeColor=#6a8194;fillColor=#e7f0f7;fontColor=#16243a;" vertex="1" parent="1">
+          <mxGeometry x="390" y="30" width="265" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="order_items" value="&lt;b&gt;order_items&lt;/b&gt;&lt;hr&gt;PK  id : SERIAL&lt;br&gt;FK  order_id : INT&lt;br&gt;FK  product_id : INT&lt;br&gt;quantity : INT&lt;br&gt;unit_price : NUMERIC" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=17;strokeColor=#6a8194;fillColor=#e7f0f7;fontColor=#16243a;" vertex="1" parent="1">
+          <mxGeometry x="765" y="30" width="260" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="employees" value="&lt;b&gt;employees&lt;/b&gt;&lt;hr&gt;PK  id : SERIAL&lt;br&gt;name : TEXT&lt;br&gt;email : TEXT (UQ)&lt;br&gt;role : TEXT" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=17;strokeColor=#6a8194;fillColor=#e7f0f7;fontColor=#16243a;" vertex="1" parent="1">
+          <mxGeometry x="25" y="340" width="255" height="171" as="geometry" />
+        </mxCell>
+        <mxCell id="products" value="&lt;b&gt;products&lt;/b&gt;&lt;hr&gt;PK  id : SERIAL&lt;br&gt;name : TEXT&lt;br&gt;price : NUMERIC&lt;br&gt;stock_quantity : INT" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=17;strokeColor=#6a8194;fillColor=#e7f0f7;fontColor=#16243a;" vertex="1" parent="1">
+          <mxGeometry x="765" y="335" width="260" height="171" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="1     0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#6a8194;fontSize=15;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="customers" target="orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="1     1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#6a8194;fontSize=15;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="orders" target="order_items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#6a8194;fontSize=15;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="order_items" target="products">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="0..*" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#16243a;" vertex="1" parent="1">
+          <mxGeometry x="907" y="242" width="65" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#16243a;" vertex="1" parent="1">
+          <mxGeometry x="907" y="300" width="30" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="PK = Primary Key&lt;br&gt;FK = Foreign Key&lt;br&gt;UQ = Unique&lt;br&gt;&lt;br&gt;At least one item: API rule." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="390" y="345" width="260" height="170" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

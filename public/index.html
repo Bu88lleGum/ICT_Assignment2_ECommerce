@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce | ICT Assignment 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <p class="eyebrow">ICT · Assignment 2</p>
+        <h1>E-Commerce Service</h1>
+        <p>Manage customers, employees, products and orders using the REST API.</p>
+    </div>
+</header>
+<main class="container">
+    <p class="hint">Click <b>List</b> to find IDs. Enter an ID for View, Update or Delete. Add ignores the ID.</p>
+    <div class="grid">
+        <section class="panel">
+            <h2>Customers</h2>
+            <form id="customers">
+                <label>ID <input name="id" type="number" min="1" step="1" placeholder="For existing records"></label>
+                <label>Name <input name="name" type="text" placeholder="Demo Customer" required></label>
+                <label>Email <input name="email" type="email" placeholder="customer@example.com" required></label>
+                <label>Phone <input name="phone" type="tel" placeholder="+77000000001" required></label>
+                <div class="actions">
+                    <button type="button" onclick="manage('customers', 'LIST')">List</button>
+                    <button type="button" onclick="manage('customers', 'GET')">View</button>
+                    <button type="button" class="primary" onclick="manage('customers', 'POST')">Add</button>
+                    <button type="button" onclick="manage('customers', 'PUT')">Update</button>
+                    <button type="button" class="danger" onclick="manage('customers', 'DELETE')">Delete</button>
+                </div>
+            </form>
+        </section>
+        <section class="panel">
+            <h2>Employees</h2>
+            <form id="employees">
+                <label>ID <input name="id" type="number" min="1" step="1" placeholder="For existing records"></label>
+                <label>Name <input name="name" type="text" placeholder="Demo Employee" required></label>
+                <label>Email <input name="email" type="email" placeholder="employee@example.com" required></label>
+                <label>Role <input name="role" type="text" placeholder="Sales" required></label>
+                <div class="actions">
+                    <button type="button" onclick="manage('employees', 'LIST')">List</button>
+                    <button type="button" onclick="manage('employees', 'GET')">View</button>
+                    <button type="button" class="primary" onclick="manage('employees', 'POST')">Add</button>
+                    <button type="button" onclick="manage('employees', 'PUT')">Update</button>
+                    <button type="button" class="danger" onclick="manage('employees', 'DELETE')">Delete</button>
+                </div>
+            </form>
+        </section>
+        <section class="panel">
+            <h2>Products</h2>
+            <form id="products">
+                <label>ID <input name="id" type="number" min="1" step="1" placeholder="For existing records"></label>
+                <label>Product name <input name="name" type="text" placeholder="Notebook" required></label>
+                <label>Price (KZT) <input name="price" type="number" min="0" step="0.01" max="99999999.99" placeholder="1500.00" required></label>
+                <label>Stock quantity <input name="stock_quantity" type="number" min="0" step="1" max="2147483647" placeholder="10" required></label>
+                <div class="actions">
+                    <button type="button" onclick="manage('products', 'LIST')">List</button>
+                    <button type="button" onclick="manage('products', 'GET')">View</button>
+                    <button type="button" class="primary" onclick="manage('products', 'POST')">Add</button>
+                    <button type="button" onclick="manage('products', 'PUT')">Update</button>
+                    <button type="button" class="danger" onclick="manage('products', 'DELETE')">Delete</button>
+                    <button type="button" onclick="manage('products', 'PATCH')">Update stock</button>
+                </div>
+            </form>
+        </section>
+        <section class="panel">
+            <h2>Orders</h2>
+            <form id="order-form">
+                <label>Order ID <input id="order-id" type="number" min="1" step="1" placeholder="For viewing an order"></label>
+                <div class="actions">
+                    <button type="button" onclick="sendRequest('GET', '/api/orders')">List</button>
+                    <button type="button" onclick="viewOrder()">View</button>
+                </div>
+                <hr>
+                <label>Customer ID <input id="customer-id" type="number" min="1" step="1" required placeholder="e.g. 1"></label>
+                <div id="order-items">
+                    <div class="item">
+                        <label>Product ID <input class="product-id" type="number" min="1" step="1" required></label>
+                        <label>Quantity <input class="quantity" type="number" min="1" step="1" required></label>
+                        <button type="button" class="danger" onclick="removeItem(this)" aria-label="Remove item">×</button>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="button" onclick="addItem()">+ Add item</button>
+                    <button type="button" class="primary" onclick="placeOrder()">Place order</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    <section class="panel response" aria-live="polite">
+        <div class="response-header"><h2>API Response</h2><span id="status">Ready</span></div>
+        <p id="request">Choose an operation above.</p>
+        <pre id="output">The JSON response will appear here.</pre>
+    </section>
+</main>
+<footer class="container">Node.js · Express · PostgreSQL · REST API</footer>
+<script src="app.js"></script>
+</body>
+</html>

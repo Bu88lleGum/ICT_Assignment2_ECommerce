@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="UML_Deployment">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" page="1" pageWidth="1050" pageHeight="330">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="browser" value="«device»&lt;br&gt;&lt;b&gt;Client computer&lt;/b&gt;" style="shape=umlNode;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacingTop=10;fontSize=18;fillColor=#ffffff;strokeColor=#6a8194;" vertex="1" parent="1">
+          <mxGeometry x="20" y="30" width="280" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="«executionEnvironment»&lt;br&gt;Web browser&lt;br&gt;HTML / CSS / JavaScript" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=16;fillColor=#e7f0f7;strokeColor=#6a8194;" vertex="1" parent="1">
+          <mxGeometry x="33" y="108" width="254" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="server" value="«node»&lt;br&gt;&lt;b&gt;Application server&lt;/b&gt;" style="shape=umlNode;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacingTop=10;fontSize=18;fillColor=#ffffff;strokeColor=#6a8194;" vertex="1" parent="1">
+          <mxGeometry x="380" y="30" width="290" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="«executionEnvironment»&lt;br&gt;Node.js + Express&lt;br&gt;«artifact» server.js, public/" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=16;fillColor=#e7f0f7;strokeColor=#6a8194;" vertex="1" parent="1">
+          <mxGeometry x="393" y="108" width="264" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="database" value="«node»&lt;br&gt;&lt;b&gt;Database server&lt;/b&gt;" style="shape=umlNode;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacingTop=10;fontSize=18;fillColor=#ffffff;strokeColor=#6a8194;" vertex="1" parent="1">
+          <mxGeometry x="750" y="30" width="280" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="«executionEnvironment»&lt;br&gt;PostgreSQL&lt;br&gt;«artifact» ecommerce DB" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=16;fillColor=#e7f0f7;strokeColor=#6a8194;" vertex="1" parent="1">
+          <mxGeometry x="763" y="108" width="254" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#6a8194;fontSize=15;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="browser" target="server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#6a8194;fontSize=15;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="server" target="database">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="3000" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#16243a;" vertex="1" parent="1">
+          <mxGeometry x="310" y="160" width="60" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="5432" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#16243a;" vertex="1" parent="1">
+          <mxGeometry x="680" y="160" width="60" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Logical deployment: all nodes may run on one local computer." style="text;html=1;align=center;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="200" y="280" width="650" height="35" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

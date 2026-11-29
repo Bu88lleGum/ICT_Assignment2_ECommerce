@@ -1,0 +1,150 @@
+### Run these requests in IntelliJ IDEA HTTP Client or import into Postman.
+### Fresh database: customer ID 1, products IDs 1, 2, 3.
+### For update/delete, replace example IDs with IDs returned from POST.
+@base = http://localhost:3000/api
+
+### List customers
+GET {{base}}/customers
+
+### View demo customer
+GET {{base}}/customers/1
+
+### Add customer (use a new email on repeat)
+POST {{base}}/customers
+Content-Type: application/json
+
+{
+  "name": "Alice Example",
+  "email": "alice@example.com",
+  "phone": "+77001234567"
+}
+
+### Update customer (change ID to the created customer)
+PUT {{base}}/customers/2
+Content-Type: application/json
+
+{
+  "name": "Alice Updated",
+  "email": "alice@example.com",
+  "phone": "+77001234568"
+}
+
+### Delete the newly created customer (only if no orders refer to it)
+DELETE {{base}}/customers/2
+
+### Employees
+GET {{base}}/employees
+
+### Add employee
+POST {{base}}/employees
+Content-Type: application/json
+
+{
+  "name": "Bob Example",
+  "email": "bob@example.com",
+  "role": "Sales"
+}
+
+### View employee (adjust ID)
+GET {{base}}/employees/2
+
+### Update role
+PUT {{base}}/employees/2
+Content-Type: application/json
+
+{
+  "name": "Bob Example",
+  "email": "bob@example.com",
+  "role": "Manager"
+}
+
+### Delete employee
+DELETE {{base}}/employees/2
+
+### List products
+GET {{base}}/products
+
+### View product
+GET {{base}}/products/1
+
+### Add product
+POST {{base}}/products
+Content-Type: application/json
+
+{
+  "name": "Notebook",
+  "price": 1500.00,
+  "stock_quantity": 10
+}
+
+### Update product (adjust ID)
+PUT {{base}}/products/4
+Content-Type: application/json
+
+{
+  "name": "Notebook A5",
+  "price": 1800.00,
+  "stock_quantity": 10
+}
+
+### Update inventory
+PATCH {{base}}/products/4
+Content-Type: application/json
+
+{
+  "stock_quantity": 12
+}
+
+### Delete product not referenced by an order
+DELETE {{base}}/products/4
+
+### Place order (on fresh DB total = 29000 KZT)
+POST {{base}}/orders
+Content-Type: application/json
+
+{
+  "customer_id": 1,
+  "items": [
+    { "product_id": 1, "quantity": 2 },
+    { "product_id": 2, "quantity": 1 }
+  ]
+}
+
+### List orders
+GET {{base}}/orders
+
+### View order (adjust ID if necessary)
+GET {{base}}/orders/1
+
+### Verify stock changed (initial 6 -> 4)
+GET {{base}}/products/1
+
+### Reject insufficient stock (409)
+POST {{base}}/orders
+Content-Type: application/json
+
+{
+  "customer_id": 1,
+  "items": [{ "product_id": 1, "quantity": 999 }]
+}
+
+### Reject missing customer (404; use nonexistent ID)
+POST {{base}}/orders
+Content-Type: application/json
+
+{
+  "customer_id": 2147483647,
+  "items": [{ "product_id": 1, "quantity": 1 }]
+}
+
+### Reject invalid quantity (400)
+POST {{base}}/orders
+Content-Type: application/json
+
+{
+  "customer_id": 1,
+  "items": [{ "product_id": 1, "quantity": 0 }]
+}
+
+### Reject deletion of a customer with orders (409)
+DELETE {{base}}/customers/1
